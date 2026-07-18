@@ -1,0 +1,34 @@
+<h2 mat-dialog-title>Add a monitored URL</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <mat-dialog-content class="dialog-content">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>URL</mat-label>
+      <input matInput formControlName="url" placeholder="https://example.com" />
+      @if (form.controls.url.hasError('required') && form.controls.url.touched) {
+        <mat-error>URL is required</mat-error>
+      }
+      @if (form.controls.url.hasError('pattern') && form.controls.url.touched) {
+        <mat-error>URL must start with http:// or https://</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Name (optional)</mat-label>
+      <input matInput formControlName="name" placeholder="My service" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Check interval (seconds)</mat-label>
+      <input matInput type="number" formControlName="checkIntervalSeconds" />
+      @if (form.controls.checkIntervalSeconds.invalid && form.controls.checkIntervalSeconds.touched) {
+        <mat-error>Must be between 10 and 3600 seconds</mat-error>
+      }
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button mat-flat-button color="primary" type="submit">Add monitor</button>
+  </mat-dialog-actions>
+</form>

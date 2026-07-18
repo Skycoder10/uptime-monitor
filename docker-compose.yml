@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: uptime_monitor
+      POSTGRES_USER: uptime
+      POSTGRES_PASSWORD: uptime
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U uptime -d uptime_monitor"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/uptime_monitor
+      SPRING_DATASOURCE_USERNAME: uptime
+      SPRING_DATASOURCE_PASSWORD: uptime
+      APP_CORS_ALLOWED_ORIGINS: http://localhost:4200
+      APP_SCHEDULER_TICK_MS: 5000
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+
+volumes:
+  postgres-data:

@@ -1,0 +1,21 @@
+.status-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: white;
+
+  &.up {
+    background-color: #2e7d32;
+  }
+
+  &.down {
+    background-color: #c62828;
+  }
+
+  &.pending {
+    background-color: #757575;
+  }
+}
